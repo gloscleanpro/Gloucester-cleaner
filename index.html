@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gloucester Deep Detailing &amp; Re-Silicone — Booking Request</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f7f6',
+              100: '#d9ece9',
+              200: '#b7dad4',
+              600: '#16655c',
+              700: '#12524b',
+              800: '#10423d',
+              900: '#0b322e',
+            },
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen bg-stone-50 pb-28 text-stone-800 antialiased selection:bg-brand-100 selection:text-brand-900">
+  <div class="mx-auto max-w-xl px-4 py-5 sm:px-6 sm:py-8">
+
+    <!-- ==================== HEADER & TWO-STEP NAVIGATION ==================== -->
+    <header class="mb-4 rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-800">
+          <span class="h-1.5 w-1.5 rounded-full bg-brand-600"></span>
+          Local Gloucester &amp; Surrounding GL Postcodes
+        </span>
+      </div>
+
+      <h1 class="mt-2.5 text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
+        Gloucester Deep Detailing &amp; Re-Silicone
+      </h1>
+      <p class="mt-1 text-xs font-medium text-stone-500 sm:text-sm">
+        Specialist Bathroom Deep Detailing, Mould-Resistant Re-Silicone &amp; Appliance Restoration
+      </p>
+
+      <!-- Two-step navigation tabs -->
+      <div class="mt-4 grid grid-cols-2 gap-2" aria-label="Booking steps">
+        <button
+          type="button"
+          id="stepTab1"
+          onclick="goToStep(1)"
+          class="flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition sm:text-sm"
+        >
+          <span class="flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold" id="stepBadge1">1</span>
+          <span>Services &amp; Estimate</span>
+        </button>
+        <button
+          type="button"
+          id="stepTab2"
+          onclick="goToStep(2)"
+          class="flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition sm:text-sm"
+        >
+          <span class="flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-bold" id="stepBadge2">2</span>
+          <span>Your Details</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Non-blocking Inline Notification Banner -->
+    <div id="statusBanner" class="mb-4 hidden rounded-2xl border p-4 text-xs sm:text-sm" role="alert"></div>
+
+    <!-- ==================== PAGE 1: SERVICE & ESTIMATE BUILDER ==================== -->
+    <section id="page1" class="space-y-5">
+
+      <!-- Quality Standard Banner -->
+      <div class="rounded-2xl border border-brand-600/30 bg-gradient-to-br from-brand-50 to-white p-4 shadow-sm">
+        <p class="text-[11px] font-extrabold uppercase tracking-wider text-brand-800">
+          Our Uncompromising Quality Standard
+        </p>
+        <p class="mt-1 text-xs font-medium leading-relaxed text-stone-800 sm:text-sm">
+          Deep, uncompromising attention to detail&mdash;targeting the hidden edges, limescale, and buildup standard cleaning leaves behind. We never rush, and we only leave once every detail is thoroughly cleaned and approved by you.
+        </p>
+      </div>
+
+      <!-- 1. Base Service: Bathroom Deep Detailing -->
+      <div class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-stone-900">
+            1. Bathroom Deep Detailing
+          </h2>
+          <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-800">
+            From &pound;150+
+          </span>
+        </div>
+        <p class="mt-1 text-xs leading-relaxed text-stone-500">
+          Fixed-scope deep restoration. <strong class="font-semibold text-stone-700">No hourly rates and no basic surface cleaning.</strong>
+        </p>
+
+        <div class="mt-4 space-y-2.5" id="tierOptions">
+          <label class="tier-card flex cursor-pointer items-start justify-between gap-3 rounded-xl border p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-start gap-3">
+              <input
+                type="radio"
+                name="detailTier"
+                value="standard"
+                data-label="Standard Bathroom Deep Detailing"
+                data-price="150"
+                checked
+                class="mt-1 h-4 w-4 accent-brand-700"
+              />
+              <div>
+                <span class="block text-sm font-bold text-stone-900">
+                  Standard Bathroom
+                </span>
+                <span class="mt-0.5 block text-xs leading-snug text-stone-500">
+                  Complete deep detail of tiles, grout lines, glass, fixtures, vents &amp; hidden edges
+                </span>
+              </div>
+            </div>
+            <span class="shrink-0 text-sm font-extrabold text-stone-900">from &pound;150</span>
+          </label>
+
+          <label class="tier-card flex cursor-pointer items-start justify-between gap-3 rounded-xl border p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-start gap-3">
+              <input
+                type="radio"
+                name="detailTier"
+                value="large"
+                data-label="Large / Family Bathroom Deep Detailing"
+                data-price="180"
+                class="mt-1 h-4 w-4 accent-brand-700"
+              />
+              <div>
+                <span class="block text-sm font-bold text-stone-900">
+                  Large / Family Bathroom
+                </span>
+                <span class="mt-0.5 block text-xs leading-snug text-stone-500">
+                  Larger layout or separate bath &amp; shower enclosure with moderate limescale build-up
+                </span>
+              </div>
+            </div>
+            <span class="shrink-0 text-sm font-extrabold text-stone-900">from &pound;180</span>
+          </label>
+
+          <label class="tier-card flex cursor-pointer items-start justify-between gap-3 rounded-xl border p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-start gap-3">
+              <input
+                type="radio"
+                name="detailTier"
+                value="master"
+                data-label="Master / Heavy Restoration Deep Detailing"
+                data-price="210"
+                class="mt-1 h-4 w-4 accent-brand-700"
+              />
+              <div>
+                <span class="block text-sm font-bold text-stone-900">
+                  Master / Heavy Restoration
+                </span>
+                <span class="mt-0.5 block text-xs leading-snug text-stone-500">
+                  Oversized bathroom or heavy calcified limescale &amp; soap-scum restoration
+                </span>
+              </div>
+            </div>
+            <span class="shrink-0 text-sm font-extrabold text-stone-900">from &pound;210</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 2. Re-Silicone Add-ons (Optional) -->
+      <div class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-stone-900">
+            2. Re-Silicone Add-ons <span class="text-xs font-medium text-stone-400">(Optional)</span>
+          </h2>
+          <button
+            type="button"
+            id="selectAllBtn"
+            onclick="toggleSelectAllSilicone()"
+            class="rounded-xl border border-brand-600/30 bg-brand-50 px-3 py-1.5 text-xs font-bold text-brand-800 transition hover:bg-brand-100 active:scale-[0.98]"
+          >
+            Select All (Save 35%)
+          </button>
+        </div>
+        <p class="mt-1 text-xs leading-relaxed text-stone-500">
+          Old, cracked, or black-mould sealant stripped back, prepped, and replaced with anti-mould sanitary silicone.
+        </p>
+
+        <!-- Multi-Area Bundle Discount Banner -->
+        <div class="mt-3.5 rounded-xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50/70 p-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold uppercase tracking-wide text-amber-950">
+              Multi-Area Re-Silicone Bundle
+            </span>
+            <span id="activeDiscountPill" class="hidden rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
+              0% OFF Active
+            </span>
+          </div>
+          <div class="mt-2 grid grid-cols-4 gap-1.5 text-center text-[11px]">
+            <div id="tierBadge1" class="rounded-lg border border-amber-200/80 bg-white/90 px-1.5 py-1.5 text-stone-600 transition">
+              <span class="block font-bold text-stone-900">1 Area</span>
+              <span>Standard</span>
+            </div>
+            <div id="tierBadge2" class="rounded-lg border border-amber-200/80 bg-white/90 px-1.5 py-1.5 text-stone-600 transition">
+              <span class="block font-bold text-emerald-700">2 Areas</span>
+              <span class="font-bold text-emerald-700">15% OFF</span>
+            </div>
+            <div id="tierBadge3" class="rounded-lg border border-amber-200/80 bg-white/90 px-1.5 py-1.5 text-stone-600 transition">
+              <span class="block font-bold text-emerald-700">3 Areas</span>
+              <span class="font-bold text-emerald-700">25% OFF</span>
+            </div>
+            <div id="tierBadge4" class="rounded-lg border border-amber-200/80 bg-white/90 px-1.5 py-1.5 text-stone-600 transition">
+              <span class="block font-bold text-emerald-700">All 4</span>
+              <span class="font-bold text-emerald-700">35% OFF</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 space-y-2.5" id="siliconeAddons">
+          <label class="addon-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input
+                type="checkbox"
+                data-label="Bath edges re-silicone"
+                data-price="45"
+                class="silicone-check h-4 w-4 rounded accent-brand-700"
+              />
+              <span class="text-sm font-semibold text-stone-900">Bath edges</span>
+            </div>
+            <span class="text-sm font-bold text-brand-700">+&pound;45</span>
+          </label>
+
+          <label class="addon-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input
+                type="checkbox"
+                data-label="Shower enclosure & glass re-silicone"
+                data-price="55"
+                class="silicone-check h-4 w-4 rounded accent-brand-700"
+              />
+              <span class="text-sm font-semibold text-stone-900">Shower enclosure &amp; glass</span>
+            </div>
+            <span class="text-sm font-bold text-brand-700">+&pound;55</span>
+          </label>
+
+          <label class="addon-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input
+                type="checkbox"
+                data-label="Toilet base re-silicone"
+                data-price="30"
+                class="silicone-check h-4 w-4 rounded accent-brand-700"
+              />
+              <span class="text-sm font-semibold text-stone-900">Toilet base</span>
+            </div>
+            <span class="text-sm font-bold text-brand-700">+&pound;30</span>
+          </label>
+
+          <label class="addon-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input
+                type="checkbox"
+                data-label="Window surrounds re-silicone"
+                data-price="40"
+                class="silicone-check h-4 w-4 rounded accent-brand-700"
+              />
+              <span class="text-sm font-semibold text-stone-900">Window surrounds</span>
+            </div>
+            <span class="text-sm font-bold text-brand-700">+&pound;40</span>
+          </label>
+        </div>
+
+        <!-- Live Re-Silicone Subtotal & Savings Summary -->
+        <div id="siliconeMathCard" class="mt-3.5 hidden rounded-xl border border-emerald-200/90 bg-emerald-50/70 p-3 text-xs">
+          <div class="flex items-center justify-between text-stone-600">
+            <span>Re-Silicone Original Subtotal (<span id="siliconeCountLabel">0</span>)</span>
+            <span id="siliconeOrigSubtotal" class="font-semibold text-stone-800">&pound;0</span>
+          </div>
+          <div id="siliconeDiscountRow" class="mt-1 hidden items-center justify-between font-semibold text-emerald-700">
+            <span>Bundle Discount (<span id="siliconeDiscPctLabel">0%</span> OFF)</span>
+            <span>-<span id="siliconeSavedAmount">&pound;0</span> saved</span>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between border-t border-emerald-200/80 pt-1.5 font-bold text-stone-900">
+            <span>Discounted Re-Silicone Total</span>
+            <span id="siliconeNetTotal">&pound;0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Appliance Deep Cleaning Add-ons (Optional) -->
+      <div class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-stone-900">
+            3. Appliance Deep Cleaning <span class="text-xs font-medium text-stone-400">(Optional)</span>
+          </h2>
+          <button
+            type="button"
+            id="clearAppliancesBtn"
+            onclick="clearAllAppliances()"
+            class="hidden rounded-xl border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-semibold text-stone-600 transition hover:bg-stone-100"
+          >
+            Clear Appliances
+          </button>
+        </div>
+        <p class="mt-1 text-xs leading-relaxed text-stone-500">
+          Combine kitchen or utility appliance deep cleaning during the same visit.
+        </p>
+
+        <!-- Appliance 10% Bundle Banner -->
+        <div id="applianceDiscountBanner" class="mt-3.5 rounded-xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50/70 p-3 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amber-950">
+              Select 3 or more appliances for <strong class="font-extrabold text-emerald-700">10% OFF appliances</strong>
+            </span>
+            <span id="applianceDiscountPill" class="hidden shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
+              10% OFF Active
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2" id="applianceAddons">
+          <label class="appliance-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-label="Single Oven deep clean" data-price="40" class="appliance-check h-4 w-4 rounded accent-brand-700" />
+              <span class="text-sm font-semibold text-stone-900">Single Oven</span>
+            </div>
+            <span class="shrink-0 text-sm font-bold text-brand-700">+&pound;40</span>
+          </label>
+
+          <label class="appliance-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-label="Double Oven deep clean" data-price="60" class="appliance-check h-4 w-4 rounded accent-brand-700" />
+              <span class="text-sm font-semibold text-stone-900">Double Oven</span>
+            </div>
+            <span class="shrink-0 text-sm font-bold text-brand-700">+&pound;60</span>
+          </label>
+
+          <label class="appliance-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-label="Hob deep clean" data-price="25" class="appliance-check h-4 w-4 rounded accent-brand-700" />
+              <span class="text-sm font-semibold text-stone-900">Hob</span>
+            </div>
+            <span class="shrink-0 text-sm font-bold text-brand-700">+&pound;25</span>
+          </label>
+
+          <label class="appliance-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-label="Extractor Fan deep clean" data-price="20" class="appliance-check h-4 w-4 rounded accent-brand-700" />
+              <span class="text-sm font-semibold text-stone-900">Extractor Fan</span>
+            </div>
+            <span class="shrink-0 text-sm font-bold text-brand-700">+&pound;20</span>
+          </label>
+
+          <label class="appliance-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-label="Fridge deep clean" data-price="35" class="appliance-check h-4 w-4 rounded accent-brand-700" />
+              <span class="text-sm font-semibold text-stone-900">Fridge</span>
+            </div>
+            <span class="shrink-0 text-sm font-bold text-brand-700">+&pound;35</span>
+          </label>
+
+          <label class="appliance-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-label="Freezer deep clean" data-price="20" class="appliance-check h-4 w-4 rounded accent-brand-700" />
+              <span class="text-sm font-semibold text-stone-900">Freezer</span>
+            </div>
+            <span class="shrink-0 text-sm font-bold text-brand-700">+&pound;20</span>
+          </label>
+
+          <label class="appliance-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-label="Washing Machine deep clean" data-price="30" class="appliance-check h-4 w-4 rounded accent-brand-700" />
+              <span class="text-sm font-semibold text-stone-900">Washing Machine</span>
+            </div>
+            <span class="shrink-0 text-sm font-bold text-brand-700">+&pound;30</span>
+          </label>
+
+          <label class="appliance-card flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-stone-200 p-3.5 transition hover:border-brand-600/60">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" data-label="Dishwasher deep clean" data-price="30" class="appliance-check h-4 w-4 rounded accent-brand-700" />
+              <span class="text-sm font-semibold text-stone-900">Dishwasher</span>
+            </div>
+            <span class="shrink-0 text-sm font-bold text-brand-700">+&pound;30</span>
+          </label>
+        </div>
+
+        <!-- Live Appliance Subtotal & Savings Summary -->
+        <div id="applianceMathCard" class="mt-3.5 hidden rounded-xl border border-emerald-200/90 bg-emerald-50/70 p-3 text-xs">
+          <div class="flex items-center justify-between text-stone-600">
+            <span>Appliances Original Subtotal (<span id="applianceCountLabel">0</span>)</span>
+            <span id="applianceOrigSubtotal" class="font-semibold text-stone-800">&pound;0</span>
+          </div>
+          <div id="applianceDiscountRow" class="mt-1 hidden items-center justify-between font-semibold text-emerald-700">
+            <span>3+ Appliances Discount (10% OFF)</span>
+            <span>-<span id="applianceSavedAmount">&pound;0</span> saved</span>
+          </div>
+          <div class="mt-1.5 flex items-center justify-between border-t border-emerald-200/80 pt-1.5 font-bold text-stone-900">
+            <span>Discounted Appliances Total</span>
+            <span id="applianceNetTotal">&pound;0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transparent Pricing Guarantee Box (Page 1) -->
+      <div class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
+        <div class="flex items-start gap-3">
+          <div class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-extrabold text-brand-800">
+            &#10003;
+          </div>
+          <div>
+            <h3 class="text-sm font-bold text-stone-900">
+              Transparent Pricing Guarantee
+            </h3>
+            <p class="mt-1 text-xs leading-relaxed text-stone-600">
+              Your estimate is based on standard condition. If heavy limescale, severe mould, or damaged old silicone requires extra work, any adjustment is always agreed with you upfront from photos or before we begin&mdash;never any hidden fees or surprises on the spot.
+            </p>
+            <p id="curingNote" class="mt-2 text-xs leading-relaxed text-stone-500">
+              <strong class="font-semibold text-stone-700">Silicone curing note:</strong> Keep newly re-siliconed areas completely dry until cured.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: CUSTOMER DETAILS & INSTANT CONFIRMATION ==================== -->
+    <section id="page2" class="hidden space-y-5">
+      <!-- Top Back Bar -->
+      <div class="flex items-center justify-between gap-2">
+        <button
+          type="button"
+          onclick="goToStep(1)"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-xs font-bold text-stone-700 shadow-sm transition hover:bg-stone-50 active:scale-[0.98]"
+        >
+          <span aria-hidden="true">&larr;</span>
+          <span>Back to Services</span>
+        </button>
+        <span class="rounded-full bg-stone-200/70 px-3 py-1 text-xs font-semibold text-stone-700">
+          Step 2 of 2
+        </span>
+      </div>
+
+      <!-- Itemized Estimate Breakdown Card -->
+      <div class="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
+        <div class="flex items-start justify-between gap-3 border-b border-stone-100 pb-3.5">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-brand-800">
+              Itemized Estimate Breakdown
+            </p>
+            <p class="mt-0.5 text-xs text-stone-500">
+              Review your selected services and bundle savings
+            </p>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="block text-[11px] font-medium text-stone-500">Estimated Total</span>
+            <span id="summaryTotal" class="text-2xl font-extrabold tracking-tight text-brand-800">&pound;150</span>
+            <span id="summaryTotalSavingsBadge" class="mt-0.5 hidden rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
+              Saving &pound;0
+            </span>
+          </div>
+        </div>
+
+        <ul id="summaryList" class="mt-3.5 space-y-2 text-xs sm:text-sm"></ul>
+
+        <div class="mt-4 rounded-xl border border-brand-600/20 bg-brand-50/60 p-3 text-[11px] leading-relaxed text-stone-700">
+          <strong class="font-bold text-stone-900">Transparent Pricing Guarantee:</strong> Your estimate is based on standard condition. If heavy limescale, severe mould, or damaged old silicone requires extra work, any adjustment is always agreed with you upfront from photos or before we begin&mdash;never any hidden fees or surprises on the spot.
+        </div>
+      </div>
+
+      <!-- Booking Request Form -->
+      <form id="bookingForm" onsubmit="handleBookingSubmit(event)" class="space-y-4 rounded-2xl border border-stone-200/90 bg-white p-5 shadow-sm">
+        <div>
+          <h2 class="text-base font-bold text-stone-900">
+            Your Contact &amp; Booking Details
+          </h2>
+          <p class="mt-0.5 text-xs text-stone-500">
+            Complete your details to confirm availability or send directly via WhatsApp.
+          </p>
+        </div>
+
+        <div>
+          <label for="fullName" class="block text-xs font-bold text-stone-700">
+            Full Name <span class="text-red-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullName"
+            name="full_name"
+            required
+            placeholder="e.g. Sarah Jenkins"
+            class="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+          />
+        </div>
+
+        <div>
+          <label for="phoneNumber" class="block text-xs font-bold text-stone-700">
+            Phone / WhatsApp Number <span class="text-red-600">*</span>
+          </label>
+          <input
+            type="tel"
+            id="phoneNumber"
+            name="phone_whatsapp"
+            required
+            placeholder="e.g. 07700 900123"
+            class="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="postcode" class="block text-xs font-bold text-stone-700">
+              Gloucester Postcode <span class="text-red-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="postcode"
+              name="gloucester_postcode"
+              required
+              placeholder="e.g. GL1 2AB or GL4 6..."
+              class="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-3 text-sm uppercase text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+            />
+          </div>
+
+          <div>
+            <label for="customerEmail" class="block text-xs font-bold text-stone-700">
+              Email <span class="font-normal text-stone-400">(optional)</span>
+            </label>
+            <input
+              type="email"
+              id="customerEmail"
+              name="customer_email"
+              placeholder="e.g. sarah@example.com"
+              class="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="preferredTime" class="block text-xs font-bold text-stone-700">
+            Preferred Date &amp; Time Window <span class="text-red-600">*</span>
+          </label>
+          <input
+            type="text"
+            id="preferredTime"
+            name="preferred_date_time"
+            required
+            placeholder="e.g. Thursday morning (9am–1pm) or next week"
+            class="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+          />
+        </div>
+
+        <div>
+          <label for="notes" class="block text-xs font-bold text-stone-700">
+            Condition Notes / Photo Mention
+          </label>
+          <p class="mt-0.5 text-[11px] leading-snug text-stone-500">
+            Describe any heavy limescale, mould, or peeling silicone &mdash; <strong class="font-semibold text-brand-800">you can attach photos directly in WhatsApp</strong> on the next step to confirm your exact quote upfront.
+          </p>
+          <textarea
+            id="notes"
+            name="notes"
+            rows="3"
+            placeholder="e.g. Black mould around shower tray, double oven needs racks deep cleaned — I will attach photos on WhatsApp..."
+            class="mt-1.5 w-full rounded-xl border border-stone-300 bg-white px-3.5 py-3 text-sm text-stone-900 placeholder-stone-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/20"
+          ></textarea>
+        </div>
+
+        <!-- Action Buttons on Page 2 -->
+        <div class="space-y-3 pt-2">
+          <button
+            type="submit"
+            id="submitBtn"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-800 active:scale-[0.99] disabled:opacity-60"
+          >
+            <span>Confirm Booking Request</span>
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openDirectWhatsAppFromPage2()"
+            class="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-emerald-700 active:scale-[0.99]"
+          >
+            <svg class="h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.46-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+            </svg>
+            <span>Send Booking via WhatsApp</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== CONFIRMATION SCREEN ==================== -->
+    <section id="confirmationScreen" class="hidden space-y-5">
+      <div class="rounded-2xl border border-brand-600/30 bg-white p-6 shadow-sm">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-xl font-extrabold text-emerald-700">
+          &#10003;
+        </div>
+        <h2 class="mt-4 text-xl font-extrabold text-stone-900">
+          Booking Request Ready!
+        </h2>
+        <p id="confirmationSubtitle" class="mt-1 text-xs leading-relaxed text-stone-600 sm:text-sm">
+          Tap the green WhatsApp button below to send your booking summary straight to us (and attach bathroom or appliance photos if helpful).
+        </p>
+
+        <!-- Primary Prominent Green WhatsApp CTA -->
+        <a
+          id="whatsappLinkBtn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 flex w-full items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-5 py-4 text-base font-extrabold text-white shadow-md transition hover:bg-emerald-700 active:scale-[0.99]"
+        >
+          <svg class="h-6 w-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.75 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.46-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Send Booking via WhatsApp</span>
+        </a>
+
+        <pre id="finalSummaryBox" class="mt-5 whitespace-pre-wrap rounded-xl border border-stone-200 bg-stone-50 p-4 font-sans text-xs leading-relaxed text-stone-800"></pre>
+
+        <div class="mt-4 flex flex-col gap-2.5 sm:flex-row">
+          <button
+            type="button"
+            onclick="copySummaryToClipboard()"
+            class="flex flex-1 items-center justify-center rounded-xl border border-stone-300 bg-white px-4 py-3 text-xs font-bold text-stone-700 transition hover:bg-stone-50"
+          >
+            Copy Summary Text
+          </button>
+
+          <button
+            type="button"
+            onclick="startNewRequest()"
+            class="flex flex-1 items-center justify-center rounded-xl border border-transparent bg-stone-100 px-4 py-3 text-xs font-semibold text-stone-600 transition hover:bg-stone-200 hover:text-stone-900"
+          >
+            Start Another Request
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== STICKY BOTTOM LIVE ESTIMATE BAR (PAGE 1) ==================== -->
+  <div
+    id="stickyEstimateBar"
+    class="fixed inset-x-0 bottom-0 z-40 border-t border-stone-200/90 bg-white/95 px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] backdrop-blur-md"
+  >
+    <div class="mx-auto flex max-w-xl items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+            Est. Total
+          </span>
+          <span
+            id="stickySavingsBadge"
+            class="hidden rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-extrabold text-emerald-800"
+          >
+            Save &pound;0
+          </span>
+        </div>
+        <div class="flex items-baseline gap-1.5">
+          <span id="stickyTotalPrice" class="text-xl font-extrabold tracking-tight text-stone-900 sm:text-2xl">
+            &pound;150
+          </span>
+          <span id="stickyItemCount" class="truncate text-[11px] text-stone-500">
+            Bathroom detail
+          </span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="goToStep(2)"
+        class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-brand-700 px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-brand-800 active:scale-[0.98] sm:px-5 sm:text-sm"
+      >
+        <span>Continue to Booking Details</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION
+    // =========================================================================
+    const WHATSAPP_NUMBER = "447350758403";
+    const FORMSPREE_ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+    /**
+     * Formats numeric GBP amounts cleanly without unnecessary .00 decimals.
+     * @param {number} amount
+     * @returns {string}
+     */
+    function formatPounds(amount) {
+      const rounded = Math.round(amount * 100) / 100;
+      return Number.isInteger(rounded) ? `£${rounded}` : `£${rounded.toFixed(2)}`;
+    }
+
+    /**
+     * Multi-area re-silicone bundle discount percentage:
+     * 1 area -> 0%, 2 areas -> 15%, 3 areas -> 25%, 4 areas -> 35%.
+     * @param {number} count
+     * @returns {number}
+     */
+    function getSiliconeDiscountPercent(count) {
+      if (count >= 4) return 35;
+      if (count === 3) return 25;
+      if (count === 2) return 15;
+      return 0;
+    }
+
+    /**
+     * Appliance bundle discount percentage: 10% off appliance subtotal when 3+ selected.
+     * @param {number} count
+     * @returns {number}
+     */
+    function getApplianceDiscountPercent(count) {
+      return count >= 3 ? 10 : 0;
+    }
+
+    /**
+     * Toggles all four re-silicone areas on or off.
+     */
+    function toggleSelectAllSilicone() {
+      const boxes = Array.from(document.querySelectorAll('.silicone-check'));
+      const allChecked = boxes.length > 0 && boxes.every((box) => box.checked);
+      boxes.forEach((box) => {
+        box.checked = !allChecked;
+      });
+      updateEstimatesAndUI();
+    }
+
+    /**
+     * Clears all selected appliance checkboxes.
+     */
+    function clearAllAppliances() {
+      document.querySelectorAll('.appliance-check').forEach((box) => {
+        box.checked = false;
+      });
+      updateEstimatesAndUI();
+    }
+
+    /**
+     * Computes live subtotals, bundle discounts, savings, and grand total.
+     */
+    function getSelectionState() {
+      const checkedTier = document.querySelector('input[name="detailTier"]:checked');
+      const tier = {
+        label: checkedTier ? checkedTier.dataset.label : 'Standard Bathroom Deep Detailing',
+        price: checkedTier ? Number(checkedTier.dataset.price) : 150,
+      };
+
+      const siliconeItems = Array.from(document.querySelectorAll('.silicone-check:checked')).map((box) => ({
+        label: box.dataset.label,
+        price: Number(box.dataset.price),
+      }));
+
+      const applianceItems = Array.from(document.querySelectorAll('.appliance-check:checked')).map((box) => ({
+        label: box.dataset.label,
+        price: Number(box.dataset.price),
+      }));
+
+      const siliconeSubtotal = siliconeItems.reduce((sum, item) => sum + item.price, 0);
+      const siliconeDiscountPercent = getSiliconeDiscountPercent(siliconeItems.length);
+      const siliconeDiscountAmount = Math.round(siliconeSubtotal * (siliconeDiscountPercent / 100) * 100) / 100;
+      const siliconeNet = Math.round((siliconeSubtotal - siliconeDiscountAmount) * 100) / 100;
+
+      const applianceSubtotal = applianceItems.reduce((sum, item) => sum + item.price, 0);
+      const applianceDiscountPercent = getApplianceDiscountPercent(applianceItems.length);
+      const applianceDiscountAmount = Math.round(applianceSubtotal * (applianceDiscountPercent / 100) * 100) / 100;
+      const applianceNet = Math.round((applianceSubtotal - applianceDiscountAmount) * 100) / 100;
+
+      const totalSaved = Math.round((siliconeDiscountAmount + applianceDiscountAmount) * 100) / 100;
+      const total = Math.round((tier.price + siliconeNet + applianceNet) * 100) / 100;
+
+      return {
+        tier,
+        siliconeItems,
+        siliconeSubtotal,
+        siliconeDiscountPercent,
+        siliconeDiscountAmount,
+        siliconeNet,
+        applianceItems,
+        applianceSubtotal,
+        applianceDiscountPercent,
+        applianceDiscountAmount,
+        applianceNet,
+        totalSaved,
+        total,
+      };
+    }
+
+    /**
+     * Synchronizes card highlights, discount badges, live math breakdowns, sticky bar, and Page 2 summary.
+     */
+    function updateEstimatesAndUI() {
+      const state = getSelectionState();
+
+      // Highlight selected radio tier card
+      document.querySelectorAll('.tier-card').forEach((card) => {
+        const input = card.querySelector('input[type="radio"]');
+        const active = Boolean(input && input.checked);
+        card.classList.toggle('border-brand-700', active);
+        card.classList.toggle('bg-brand-50/40', active);
+        card.classList.toggle('ring-1', active);
+        card.classList.toggle('ring-brand-700', active);
+        card.classList.toggle('border-stone-200', !active);
+      });
+
+      // Highlight checked silicone cards
+      const allSiliconeBoxes = Array.from(document.querySelectorAll('.silicone-check'));
+      document.querySelectorAll('.addon-card').forEach((card) => {
+        const box = card.querySelector('input[type="checkbox"]');
+        const active = Boolean(box && box.checked);
+        card.classList.toggle('border-brand-700', active);
+        card.classList.toggle('bg-brand-50/40', active);
+        card.classList.toggle('border-stone-200', !active);
+      });
+
+      // Highlight checked appliance cards
+      document.querySelectorAll('.appliance-card').forEach((card) => {
+        const box = card.querySelector('input[type="checkbox"]');
+        const active = Boolean(box && box.checked);
+        card.classList.toggle('border-brand-700', active);
+        card.classList.toggle('bg-brand-50/40', active);
+        card.classList.toggle('border-stone-200', !active);
+      });
+
+      // Update Select All silicone toggle button
+      const selectAllBtn = document.getElementById('selectAllBtn');
+      const allSiliconeSelected = allSiliconeBoxes.length > 0 && allSiliconeBoxes.every((b) => b.checked);
+      if (selectAllBtn) {
+        selectAllBtn.textContent = allSiliconeSelected ? 'Clear All Areas' : 'Select All (Save 35%)';
+      }
+
+      // Highlight active silicone discount tier badge
+      [1, 2, 3, 4].forEach((count) => {
+        const badge = document.getElementById(`tierBadge${count}`);
+        if (!badge) return;
+        const active = state.siliconeItems.length === count;
+        badge.classList.toggle('ring-2', active);
+        badge.classList.toggle('ring-emerald-600', active);
+        badge.classList.toggle('bg-emerald-50', active);
+        badge.classList.toggle('bg-white/90', !active);
+      });
+
+      const activeDiscountPill = document.getElementById('activeDiscountPill');
+      if (activeDiscountPill) {
+        if (state.siliconeDiscountPercent > 0) {
+          activeDiscountPill.textContent = `${state.siliconeDiscountPercent}% OFF Active`;
+          activeDiscountPill.classList.remove('hidden');
+        } else {
+          activeDiscountPill.classList.add('hidden');
+        }
+      }
+
+      // Live Re-Silicone Subtotal & Savings Card on Page 1
+      const siliconeMathCard = document.getElementById('siliconeMathCard');
+      if (state.siliconeItems.length > 0) {
+        siliconeMathCard.classList.remove('hidden');
+        document.getElementById('siliconeCountLabel').textContent = `${state.siliconeItems.length} area${state.siliconeItems.length > 1 ? 's' : ''}`;
+        document.getElementById('siliconeOrigSubtotal').textContent = formatPounds(state.siliconeSubtotal);
+        document.getElementById('siliconeNetTotal').textContent = formatPounds(state.siliconeNet);
+
+        const discRow = document.getElementById('siliconeDiscountRow');
+        if (state.siliconeDiscountPercent > 0) {
+          discRow.classList.remove('hidden');
+          discRow.classList.add('flex');
+          document.getElementById('siliconeDiscPctLabel').textContent = `${state.siliconeDiscountPercent}%`;
+          document.getElementById('siliconeSavedAmount').textContent = formatPounds(state.siliconeDiscountAmount);
+        } else {
+          discRow.classList.add('hidden');
+          discRow.classList.remove('flex');
+        }
+      } else {
+        siliconeMathCard.classList.add('hidden');
+      }
+
+      // Update Appliance clear button, banner, and math card
+      const clearAppliancesBtn = document.getElementById('clearAppliancesBtn');
+      if (clearAppliancesBtn) {
+        clearAppliancesBtn.classList.toggle('hidden', state.applianceItems.length === 0);
+      }
+
+      const applianceBanner = document.getElementById('applianceDiscountBanner');
+      const appliancePill = document.getElementById('applianceDiscountPill');
+      const hasApplianceDiscount = state.applianceDiscountPercent > 0;
+      if (applianceBanner) {
+        applianceBanner.classList.toggle('ring-2', hasApplianceDiscount);
+        applianceBanner.classList.toggle('ring-emerald-600', hasApplianceDiscount);
+      }
+      if (appliancePill) {
+        appliancePill.classList.toggle('hidden', !hasApplianceDiscount);
+      }
+
+      const applianceMathCard = document.getElementById('applianceMathCard');
+      if (state.applianceItems.length > 0) {
+        applianceMathCard.classList.remove('hidden');
+        document.getElementById('applianceCountLabel').textContent = `${state.applianceItems.length} appliance${state.applianceItems.length > 1 ? 's' : ''}`;
+        document.getElementById('applianceOrigSubtotal').textContent = formatPounds(state.applianceSubtotal);
+        document.getElementById('applianceNetTotal').textContent = formatPounds(state.applianceNet);
+
+        const appDiscRow = document.getElementById('applianceDiscountRow');
+        if (state.applianceDiscountPercent > 0) {
+          appDiscRow.classList.remove('hidden');
+          appDiscRow.classList.add('flex');
+          document.getElementById('applianceSavedAmount').textContent = formatPounds(state.applianceDiscountAmount);
+        } else {
+          appDiscRow.classList.add('hidden');
+          appDiscRow.classList.remove('flex');
+        }
+      } else {
+        applianceMathCard.classList.add('hidden');
+      }
+
+      // Update Sticky Bottom Live Estimate Bar
+      document.getElementById('stickyTotalPrice').textContent = formatPounds(state.total);
+      const stickySavingsBadge = document.getElementById('stickySavingsBadge');
+      if (state.totalSaved > 0) {
+        stickySavingsBadge.textContent = `Save ${formatPounds(state.totalSaved)}`;
+        stickySavingsBadge.classList.remove('hidden');
+      } else {
+        stickySavingsBadge.classList.add('hidden');
+      }
+
+      const addOnParts = [];
+      if (state.siliconeItems.length > 0) addOnParts.push(`${state.siliconeItems.length} silicone`);
+      if (state.applianceItems.length > 0) addOnParts.push(`${state.applianceItems.length} appliance${state.applianceItems.length > 1 ? 's' : ''}`);
+      document.getElementById('stickyItemCount').textContent =
+        addOnParts.length > 0 ? `+ ${addOnParts.join(', ')}` : 'Bathroom deep detail';
+
+      document.getElementById('curingNote').classList.toggle('text-stone-800', state.siliconeItems.length > 0);
+
+      // Update Page 2 Itemized Estimate Breakdown
+      const summaryList = document.getElementById('summaryList');
+      summaryList.innerHTML = '';
+
+      const baseLi = document.createElement('li');
+      baseLi.className = 'flex items-center justify-between gap-4 font-bold text-stone-900';
+      baseLi.innerHTML = `<span>${escapeHtml(state.tier.label)}</span><span>${formatPounds(state.tier.price)}</span>`;
+      summaryList.appendChild(baseLi);
+
+      if (state.siliconeItems.length > 0) {
+        state.siliconeItems.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-4 text-xs text-stone-600';
+          li.innerHTML = `<span>+ ${escapeHtml(item.label)}</span><span>+${formatPounds(item.price)}</span>`;
+          summaryList.appendChild(li);
+        });
+
+        if (state.siliconeDiscountPercent > 0) {
+          const discLi = document.createElement('li');
+          discLi.className = 'flex items-center justify-between gap-4 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800';
+          discLi.innerHTML = `<span>Re-Silicone Bundle (${state.siliconeDiscountPercent}% OFF &bull; net ${formatPounds(state.siliconeNet)})</span><span>-${formatPounds(state.siliconeDiscountAmount)}</span>`;
+          summaryList.appendChild(discLi);
+        }
+      }
+
+      if (state.applianceItems.length > 0) {
+        state.applianceItems.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-4 text-xs text-stone-600';
+          li.innerHTML = `<span>+ ${escapeHtml(item.label)}</span><span>+${formatPounds(item.price)}</span>`;
+          summaryList.appendChild(li);
+        });
+
+        if (state.applianceDiscountPercent > 0) {
+          const discLi = document.createElement('li');
+          discLi.className = 'flex items-center justify-between gap-4 rounded-lg bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800';
+          discLi.innerHTML = `<span>3+ Appliances Bundle (10% OFF &bull; net ${formatPounds(state.applianceNet)})</span><span>-${formatPounds(state.applianceDiscountAmount)}</span>`;
+          summaryList.appendChild(discLi);
+        }
+      }
+
+      document.getElementById('summaryTotal').textContent = formatPounds(state.total);
+      const summarySavingsBadge = document.getElementById('summaryTotalSavingsBadge');
+      if (state.totalSaved > 0) {
+        summarySavingsBadge.textContent = `Total Saved: ${formatPounds(state.totalSaved)}`;
+        summarySavingsBadge.classList.remove('hidden');
+        summarySavingsBadge.classList.add('inline-block');
+      } else {
+        summarySavingsBadge.classList.add('hidden');
+        summarySavingsBadge.classList.remove('inline-block');
+      }
+    }
+
+    /**
+     * Navigates between Page 1, Page 2, and the Confirmation Screen.
+     * @param {number|string} target
+     */
+    function goToStep(target) {
+      hideBanner();
+      const page1 = document.getElementById('page1');
+      const page2 = document.getElementById('page2');
+      const confirmScreen = document.getElementById('confirmationScreen');
+      const stickyBar = document.getElementById('stickyEstimateBar');
+      const tab1 = document.getElementById('stepTab1');
+      const tab2 = document.getElementById('stepTab2');
+      const badge1 = document.getElementById('stepBadge1');
+      const badge2 = document.getElementById('stepBadge2');
+
+      page1.classList.add('hidden');
+      page2.classList.add('hidden');
+      confirmScreen.classList.add('hidden');
+
+      const onSecondStage = target === 2 || target === 'confirmation';
+
+      tab1.className = !onSecondStage
+        ? 'flex items-center justify-center gap-2 rounded-xl border border-brand-700 bg-brand-700 px-3 py-2.5 text-xs font-bold text-white transition sm:text-sm'
+        : 'flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs font-semibold text-stone-600 transition hover:bg-stone-100 sm:text-sm';
+
+      badge1.className = !onSecondStage
+        ? 'flex h-5 w-5 items-center justify-center rounded-full bg-white text-brand-700 text-[11px] font-extrabold'
+        : 'flex h-5 w-5 items-center justify-center rounded-full bg-stone-200 text-stone-700 text-[11px] font-bold';
+
+      tab2.className = onSecondStage
+        ? 'flex items-center justify-center gap-2 rounded-xl border border-brand-700 bg-brand-700 px-3 py-2.5 text-xs font-bold text-white transition sm:text-sm'
+        : 'flex items-center justify-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2.5 text-xs font-semibold text-stone-600 transition hover:bg-stone-100 sm:text-sm';
+
+      badge2.className = onSecondStage
+        ? 'flex h-5 w-5 items-center justify-center rounded-full bg-white text-brand-700 text-[11px] font-extrabold'
+        : 'flex h-5 w-5 items-center justify-center rounded-full bg-stone-200 text-stone-700 text-[11px] font-bold';
+
+      if (target === 2) {
+        updateEstimatesAndUI();
+        page2.classList.remove('hidden');
+        stickyBar.classList.add('hidden');
+      } else if (target === 'confirmation') {
+        confirmScreen.classList.remove('hidden');
+        stickyBar.classList.add('hidden');
+      } else {
+        page1.classList.remove('hidden');
+        stickyBar.classList.remove('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /**
+     * Builds a clean, well-formatted WhatsApp & email booking summary.
+     * @returns {string}
+     */
+    function buildSummaryText() {
+      const state = getSelectionState();
+      const fullName = document.getElementById('fullName').value.trim();
+      const phone = document.getElementById('phoneNumber').value.trim();
+      const email = document.getElementById('customerEmail').value.trim();
+      const postcode = document.getElementById('postcode').value.trim().toUpperCase();
+      const preferredTime = document.getElementById('preferredTime').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      const lines = [
+        '*GLOUCESTER DEEP DETAILING — BOOKING REQUEST*',
+        '----------------------------------------',
+        `*Bathroom Deep Detailing:* ${state.tier.label} (${formatPounds(state.tier.price)})`,
+      ];
+
+      if (state.siliconeItems.length > 0) {
+        lines.push(
+          `*Re-Silicone (${state.siliconeItems.length} area${state.siliconeItems.length > 1 ? 's' : ''}):* ${state.siliconeItems.map((i) => `${i.label} (+${formatPounds(i.price)})`).join(', ')}`
+        );
+        if (state.siliconeDiscountPercent > 0) {
+          lines.push(
+            `Re-Silicone Subtotal: ${formatPounds(state.siliconeSubtotal)} | Bundle Discount: ${state.siliconeDiscountPercent}% OFF (-${formatPounds(state.siliconeDiscountAmount)}) | Net: ${formatPounds(state.siliconeNet)}`
+          );
+        }
+      } else {
+        lines.push('*Re-Silicone:* None');
+      }
+
+      if (state.applianceItems.length > 0) {
+        lines.push(
+          `*Appliances (${state.applianceItems.length}):* ${state.applianceItems.map((i) => `${i.label} (+${formatPounds(i.price)})`).join(', ')}`
+        );
+        if (state.applianceDiscountPercent > 0) {
+          lines.push(
+            `Appliances Subtotal: ${formatPounds(state.applianceSubtotal)} | Bundle Discount: 10% OFF (-${formatPounds(state.applianceDiscountAmount)}) | Net: ${formatPounds(state.applianceNet)}`
+          );
+        }
+      } else {
+        lines.push('*Appliances:* None');
+      }
+
+      if (state.totalSaved > 0) {
+        lines.push(`*Total Bundle Savings:* ${formatPounds(state.totalSaved)}`);
+      }
+      lines.push(`*Estimated Total:* ${formatPounds(state.total)} (standard condition)`);
+      lines.push('');
+      lines.push('*CUSTOMER DETAILS*');
+      if (fullName) lines.push(`Name: ${fullName}`);
+      if (phone) lines.push(`Phone / WhatsApp: ${phone}`);
+      if (postcode) lines.push(`Gloucester Postcode: ${postcode}`);
+      if (email) lines.push(`Email: ${email}`);
+      if (preferredTime) lines.push(`Preferred Date / Time: ${preferredTime}`);
+      if (notes) lines.push(`Notes / Photos: ${notes}`);
+
+      return lines.join('\n');
+    }
+
+    /**
+     * Generates the direct wa.me/447350758403 URL with encoded summary text.
+     * @param {string} summaryText
+     * @returns {string}
+     */
+    function buildWhatsAppUrl(summaryText) {
+      const cleanDigits = WHATSAPP_NUMBER.replace(/[^\d]/g, '');
+      return `https://wa.me/${cleanDigits}?text=${encodeURIComponent(summaryText)}`;
+    }
+
+    /**
+     * Opens WhatsApp directly from Page 2 (validates required fields first if incomplete).
+     */
+    function openDirectWhatsAppFromPage2() {
+      const form = document.getElementById('bookingForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      const summaryText = buildSummaryText();
+      window.open(buildWhatsAppUrl(summaryText), '_blank', 'noopener,noreferrer');
+    }
+
+    /**
+     * Handles booking submission: skips network request if YOUR_FORM_ID is still placeholder,
+     * or POSTs JSON to Formspree when configured, then opens the confirmation view.
+     * @param {Event} event
+     */
+    async function handleBookingSubmit(event) {
+      event.preventDefault();
+      hideBanner();
+
+      const form = document.getElementById('bookingForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      updateEstimatesAndUI();
+      const state = getSelectionState();
+      const summaryText = buildSummaryText();
+
+      const submitBtn = document.getElementById('submitBtn');
+      const originalHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span>Preparing Confirmation...</span>';
+
+      const isPlaceholder = FORMSPREE_ENDPOINT.includes('YOUR_FORM_ID');
+
+      try {
+        if (isPlaceholder) {
+          showConfirmation(summaryText, false);
+        } else {
+          const payload = {
+            full_name: document.getElementById('fullName').value.trim(),
+            phone_whatsapp: document.getElementById('phoneNumber').value.trim(),
+            gloucester_postcode: document.getElementById('postcode').value.trim().toUpperCase(),
+            customer_email: document.getElementById('customerEmail').value.trim(),
+            preferred_date_time: document.getElementById('preferredTime').value.trim(),
+            notes: document.getElementById('notes').value.trim(),
+            bathroom_tier: state.tier.label,
+            bathroom_price: formatPounds(state.tier.price),
+            resilicone_areas: state.siliconeItems.map((i) => i.label).join(', ') || 'None',
+            resilicone_discount: `${state.siliconeDiscountPercent}% (-${formatPounds(state.siliconeDiscountAmount)})`,
+            appliances: state.applianceItems.map((i) => i.label).join(', ') || 'None',
+            appliances_discount: `${state.applianceDiscountPercent}% (-${formatPounds(state.applianceDiscountAmount)})`,
+            total_savings: formatPounds(state.totalSaved),
+            estimated_total: formatPounds(state.total),
+            booking_summary: summaryText,
+          };
+
+          const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+            },
+            body: JSON.stringify(payload),
+          });
+
+          if (!response.ok) {
+            throw new Error(`Formspree HTTP ${response.status}`);
+          }
+
+          showConfirmation(summaryText, true);
+        }
+      } catch (err) {
+        showConfirmation(summaryText, false);
+        showBanner(
+          'Your booking summary is ready below. Tap "Send Booking via WhatsApp" to send it straight to us right away.',
+          'info'
+        );
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
+      }
+    }
+
+    /**
+     * Populates the confirmation screen with the summary and direct WhatsApp link.
+     * @param {string} summaryText
+     * @param {boolean} sentToFormspree
+     */
+    function showConfirmation(summaryText, sentToFormspree) {
+      document.getElementById('confirmationSubtitle').textContent = sentToFormspree
+        ? 'Your booking request has been sent! Tap the green WhatsApp button below if you would also like to attach bathroom or appliance photos.'
+        : 'Your booking summary is ready! Tap the green WhatsApp button below to send it straight to us and attach any photos.';
+
+      document.getElementById('finalSummaryBox').textContent = summaryText;
+      document.getElementById('whatsappLinkBtn').setAttribute('href', buildWhatsAppUrl(summaryText));
+      goToStep('confirmation');
+    }
+
+    /**
+     * Copies summary text to clipboard using document.execCommand('copy').
+     */
+    function copySummaryToClipboard() {
+      const text = document.getElementById('finalSummaryBox').textContent || '';
+      if (!text) return;
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'fixed';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        showBanner(
+          ok ? 'Booking summary copied to clipboard.' : 'Select and copy the summary text above.',
+          ok ? 'success' : 'info'
+        );
+      } catch (err) {
+        showBanner('Select and copy the summary text above.', 'info');
+      }
+    }
+
+    /**
+     * Resets all selections and returns to Page 1.
+     */
+    function startNewRequest() {
+      document.getElementById('bookingForm').reset();
+      const defaultTier = document.querySelector('input[name="detailTier"]');
+      if (defaultTier) defaultTier.checked = true;
+      document.querySelectorAll('.silicone-check, .appliance-check').forEach((box) => {
+        box.checked = false;
+      });
+      updateEstimatesAndUI();
+      goToStep(1);
+    }
+
+    /**
+     * Shows an inline status notification banner.
+     * @param {string} message
+     * @param {'success'|'info'|'warning'} type
+     */
+    function showBanner(message, type) {
+      const banner = document.getElementById('statusBanner');
+      const palette = {
+        success: 'border-emerald-300 bg-emerald-50 text-emerald-900',
+        info: 'border-amber-300 bg-amber-50 text-amber-950',
+        warning: 'border-rose-300 bg-rose-50 text-rose-900',
+      };
+      banner.className = `mb-4 rounded-2xl border p-4 text-xs sm:text-sm leading-relaxed ${palette[type] || palette.info}`;
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById('statusBanner');
+      banner.classList.add('hidden');
+      banner.textContent = '';
+    }
+
+    /**
+     * Escapes HTML entities for safe DOM injection.
+     * @param {string} str
+     * @returns {string}
+     */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Bind live change listeners on load
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('input[name="detailTier"], .silicone-check, .appliance-check').forEach((input) => {
+        input.addEventListener('change', updateEstimatesAndUI);
+      });
+      updateEstimatesAndUI();
+      goToStep(1);
+    });
+  </script>
+</body>
+</html>
